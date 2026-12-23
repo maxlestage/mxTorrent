@@ -2,33 +2,40 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page introuvable — mxTorrent</title>
+  <script>
+    // Cette page répond à n'importe quelle adresse : ses liens partent de la racine du site,
+    // qui est / (serveur perso) ou /mxTorrent/ (GitHub Pages).
+    const base = document.createElement("base");
+    base.href = location.pathname.startsWith("/mxTorrent/") ? "/mxTorrent/" : "/";
+    document.currentScript.after(base);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title data-en="Page not found — mxTorrent">Page introuvable — mxTorrent</title>
   <meta name="theme-color" content="#07070d">
-  <link rel="icon" href="data:," >
-  <style>
-    html, body { overflow-x: hidden; overscroll-behavior-x: none; }
-    @supports (overflow: clip) { html, body { overflow-x: clip; } }
-    body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: radial-gradient(60% 50% at 50% 40%, #1b1240, #07070d 70%); color: #ececfa; font: 16px/1.6 system-ui, sans-serif; text-align: center; padding: 16px; box-sizing: border-box; }
-    h1 { font-size: clamp(80px, 30vw, 180px); margin: 0; line-height: 1; background: linear-gradient(120deg, #8b5cf6, #22d3ee, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; animation: float 4s ease-in-out infinite; }
-    @keyframes float { 50% { transform: translateY(-12px) rotate(-2deg); } }
-    p { color: #9a9ab8; margin: 10px 0 24px; }
-    a { display: inline-block; padding: 12px 22px; border-radius: 999px; background: #8b5cf6; color: #fff; text-decoration: none; font-weight: 600; margin: 4px; }
-    a.g { background: transparent; border: 1px solid #262640; }
-  </style>
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="mxTorrent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/langue.js"></script>
 </head>
 <body>
-  <main>
-    <h1>404</h1>
-    <p>Cette pièce manque à l'essaim. Elle n'existe peut-être pas.</p>
-    <a id="home" href="/">Accueil</a>
-    <a id="app" class="g" href="/app/">Ouvrir le client</a>
+  <main class="lost">
+    <h1 class="lost-code">404</h1>
+    <p data-i18n="404.text">Cette pièce manque à l'essaim. Elle n'existe peut-être pas.</p>
+    <p class="lost-links">
+      <a class="btn btn-primary" href="./" data-i18n="lg.home">Accueil</a>
+      <a class="btn btn-ghost" href="app/" data-i18n="ft.open">Ouvrir le client</a>
+    </p>
   </main>
-  <script>
-    // Le site vit à la racine (Heroku, serveur perso) ou sous /mxTorrent/ (GitHub Pages).
-    const base = location.pathname.startsWith("/mxTorrent/") ? "/mxTorrent/" : "/";
-    document.getElementById("home").href = base;
-    document.getElementById("app").href = base + "app/";
-  </script>
+
+__PIED__
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/commun.js"></script>
 </body>
 </html>

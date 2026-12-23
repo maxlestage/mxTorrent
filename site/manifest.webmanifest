@@ -1,5 +1,5 @@
 {
-  "id": "./app/",
+  "id": "/mxTorrent/app/",
   "name": "mxTorrent",
   "short_name": "mxTorrent",
   "description": "Client BitTorrent en Rust, WebAssembly et egui. Rien à installer, échanges directs en WebRTC.",

@@ -5,11 +5,13 @@
 //   seulement hors ligne.
 // - Fichiers versionnés (`?v=…`, le module WebAssembly et sa colle) et images :
 //   le cache d'abord — leur adresse change à chaque version, ils ne périment pas.
-// - À chaque nouvelle version, tous les anciens caches sont supprimés.
+// - À chaque nouvelle version, les anciens caches de mxTorrent sont supprimés, eux seuls :
+//   les autres sites de la même adresse (maxlestage.github.io) partagent la même réserve.
 const VERSION = "__BUILD__";
 const CORE = `mx-core-${VERSION}`;
 const RUNTIME = `mx-runtime-${VERSION}`;
-const SHARE = "mx-share";
+const SHARE = "mx-share"; // fichiers partagés, en attente du client : jamais effacé ici
+const isOld = (name) => /^mx-(core|runtime)-/.test(name) && name !== CORE && name !== RUNTIME;
 
 const PRECACHE = [
   "./",
@@ -20,8 +22,11 @@ const PRECACHE = [
   "js/main.js",
   "js/scenes.js",
   "js/i18n.js",
+  "js/commun.js",
+  "js/langue.js",
   "vendor/three.module.min.js",
   "manifest.webmanifest",
+  "manifest.en.webmanifest",
   "assets/icon.svg",
   "assets/icon-192.png",
   "assets/icon-512.png",
@@ -43,7 +48,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CORE && k !== RUNTIME && k !== SHARE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter(isOld).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -77,16 +82,26 @@ async function fromCaches(req, opts) {
 async function cacheFirst(req) {
   const hit = await fromCaches(req);
   if (hit) return hit;
-  const res = await fetch(req);
-  if (res.ok) (await caches.open(RUNTIME)).put(req, res.clone());
-  return res;
+  try {
+    const res = await fetch(req);
+    if (res.ok) (await caches.open(RUNTIME)).put(req, res.clone());
+    return res;
+  } catch (e) {
+    // Hors ligne dès la deuxième visite : « site.css?v=… » est là sous le nom « site.css ».
+    const same = await fromCaches(req, { ignoreSearch: true });
+    if (same) return same;
+    throw e;
+  }
 }
 
 async function networkFirst(req, fallback) {
   try {
     // « no-cache » : le navigateur revalide auprès du serveur (304 si rien n'a changé).
     const res = await fetch(req, { cache: "no-cache" });
-    if (res.ok) (await caches.open(RUNTIME)).put(req, res.clone());
+    // Une page est gardée sans ses paramètres : elle est la même, et un lien magnet
+    // ouvert n'a pas à rester dans le cache.
+    const key = req.mode === "navigate" ? req.url.split(/[?#]/)[0] : req;
+    if (res.ok) (await caches.open(RUNTIME)).put(key, res.clone());
     return res;
   } catch (e) {
     const hit = (await fromCaches(req)) || (await fromCaches(req, { ignoreSearch: true }));

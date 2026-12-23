@@ -1,0 +1,141 @@
+  <footer class="footer" id="pied">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <canvas class="footer-logo" id="footer-canvas" width="120" height="120" aria-hidden="true"></canvas>
+        <p class="footer-name"><b>mx</b>Torrent</p>
+        <p class="footer-tagline" data-i18n="ft.tagline">Le torrent directement dans le navigateur. Écrit en Rust, compilé en WebAssembly, dessiné avec egui.</p>
+        <p class="footer-made"><span data-i18n="ft.made">Fait à Bordeaux avec Rust</span> 🦀</p>
+        <div class="footer-status">
+          <span class="chip"><i class="pulse"></i> <span data-i18n="ft.online" id="net-status">En ligne</span></span>
+          <span class="chip" data-i18n="ft.nocookie">Aucun cookie</span>
+          <span class="chip">v0.1.0</span>
+        </div>
+        <form class="footer-magnet" action="app/" method="get" autocomplete="off">
+          <label class="sr-only" for="magnet2" data-i18n="hero.label">Lien magnet</label>
+          <input id="magnet2" name="magnet" type="text" placeholder="magnet:?xt=urn:btih:…" spellcheck="false">
+          <button class="btn btn-primary btn-sm" type="submit" aria-label="Ouvrir" data-i18n-label="ft.go">→</button>
+        </form>
+      </div>
+      <div class="footer-cols">
+      <nav class="footer-col" aria-labelledby="pied-produit">
+        <h3 id="pied-produit" data-i18n="ft.product">Produit</h3>
+        <ul>
+          <li><a href="app/" data-i18n="ft.open">Ouvrir le client</a></li>
+          <li><a href="__ACCUEIL__#fonctionnalites" data-i18n="nav.features">Fonctionnalités</a></li>
+          <li><a href="__ACCUEIL__#fonctionnement" data-i18n="nav.how">Fonctionnement</a></li>
+          <li><a href="__ACCUEIL__#apercu" data-i18n="nav.preview">Aperçu</a></li>
+          <li><a href="__ACCUEIL__#securite" data-i18n="nav.security">Sécurité</a></li>
+          <li><a href="__ACCUEIL__#installer" data-i18n="nav.install">Installer</a></li>
+          <li><a href="__ACCUEIL__#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="pied-ressources">
+        <h3 id="pied-ressources" data-i18n="ft.resources">Ressources</h3>
+        <ul>
+          <li><a href="https://github.com/maxlestage/mxTorrent#readme" rel="noopener" data-i18n="ft.docs">Documentation</a></li>
+          <li><a href="https://github.com/maxlestage/mxTorrent" rel="noopener" data-i18n="ft.source">Code source</a></li>
+          <li><a href="https://github.com/maxlestage/mxTorrent/issues" rel="noopener" data-i18n="ft.bug">Signaler un problème</a></li>
+          <li><a href="https://github.com/maxlestage/mxTorrent/commits/master" rel="noopener" data-i18n="ft.news">Nouveautés</a></li>
+          <li><a href="https://github.com/maxlestage/mxTorrent/pulls" rel="noopener" data-i18n="ft.contribute">Contribuer</a></li>
+          <li><a href="https://github.com/maxlestage/mxTorrent/tree/master/crates/tracker" rel="noopener" data-i18n="ft.tracker">Tracker auto-hébergé</a></li>
+          <li><a href="https://github.com/maxlestage/mxTorrent/tree/master/crates/core" rel="noopener" data-i18n="ft.core">Moteur mxtorrent-core</a></li>
+          <li><a href="sitemap.xml" data-i18n="ft.sitemap">Plan du site</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="pied-auteur">
+        <h3 id="pied-auteur" data-i18n="ft.author">Du même auteur</h3>
+        <ul>
+          <li><a href="https://maxlestage.github.io/Rythme/" rel="noopener">Rythme</a></li>
+          <li><a href="https://maxlestage.github.io/Facile/" rel="noopener">Facile</a></li>
+          <li><a href="https://maxlestage.github.io/FERRO/" rel="noopener">FERRO</a></li>
+          <li><a href="https://maxlestage.github.io/RYVEX/" rel="noopener">RYVEX</a></li>
+          <li><a href="https://maxlestage.github.io/VYRON/" rel="noopener">VYRON</a></li>
+          <li><a href="https://maxlestage.github.io/HOSTRIX/" rel="noopener">HOSTRIX</a></li>
+          <li><a href="https://maxlestage.github.io/RUNIX/" rel="noopener">RUNIX</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="pied-legal">
+        <h3 id="pied-legal" data-i18n="ft.legal">Informations légales</h3>
+        <ul>
+          <li><a href="legal.html#mentions" data-i18n="ft.notice">Mentions légales</a></li>
+          <li><a href="legal.html#confidentialite" data-i18n="ft.privacy">Confidentialité</a></li>
+          <li><a href="https://github.com/maxlestage/mxTorrent/blob/master/LICENSE" rel="noopener" data-i18n="ft.license">Licence MIT</a></li>
+          <li><a href="legal.html#usage" data-i18n="ft.responsible">Utilisation responsable</a></li>
+          <li><a href="legal.html#tiers" data-i18n="ft.thirdparty">Composants tiers</a></li>
+          <li><a href="legal.html#accessibilite" data-i18n="ft.a11y">Accessibilité</a></li>
+        </ul>
+      </nav>
+      </div>
+    </div>
+
+    <div class="footer-middle">
+      <div class="compat">
+        <h3 data-i18n="ft.compat">Compatible avec</h3>
+        <ul>
+          <li>Chrome</li><li>Edge</li><li>Firefox</li><li>Safari</li><li>Samsung Internet</li><li>Opera</li><li>Brave</li>
+        </ul>
+      </div>
+      <nav class="compat" aria-labelledby="pied-tech">
+        <h3 id="pied-tech" data-i18n="ft.tech">Technologies</h3>
+        <ul>
+          <li><a href="https://www.rust-lang.org/" rel="noopener">Rust</a></li>
+          <li><a href="https://github.com/emilk/egui" rel="noopener">egui · eframe</a></li>
+          <li><a href="https://webassembly.org/" rel="noopener">WebAssembly</a></li>
+          <li><a href="https://developer.mozilla.org/docs/Web/API/WebRTC_API" rel="noopener">WebRTC</a></li>
+          <li><a href="https://webtorrent.io/" rel="noopener">WebTorrent</a></li>
+          <li><a href="https://www.bittorrent.org/beps/bep_0000.html" rel="noopener" data-i18n="ft.beps">Spécifications BEP</a></li>
+        </ul>
+      </nav>
+      <div class="footer-shortcuts">
+        <h3 data-i18n="ft.shortcuts">Raccourcis dans l'app</h3>
+        <ul>
+          <li><kbd>Ctrl</kbd> + <kbd>V</kbd> <span data-i18n="ft.k1">coller un lien magnet</span></li>
+          <li><kbd>⇩</kbd> <span data-i18n="ft.k2">déposer des fichiers pour les partager</span></li>
+          <li><kbd>🧲</kbd> <span data-i18n="ft.k3">ouvrir les liens magnet du système</span></li>
+        </ul>
+      </div>
+      <div class="footer-social">
+        <h3 data-i18n="ft.follow">Suivre le projet</h3>
+        <div class="social">
+          <a href="https://github.com/maxlestage/mxTorrent" rel="noopener" aria-label="GitHub" class="magnetic">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.38-3.88-1.38-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/max-lestage/" rel="noopener" aria-label="LinkedIn" class="magnetic">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+          <a href="https://github.com/maxlestage/mxTorrent/commits/master.atom" rel="noopener" aria-label="Flux Atom des nouveautés" data-i18n-label="ft.feed" class="magnetic">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36ZM4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44Zm0 5.66A9.9 9.9 0 0 1 13.9 20h-2.83A7.07 7.07 0 0 0 4 12.93V10.1Z"/></svg>
+          </a>
+        </div>
+        <h3 class="footer-langs-title" id="pied-langues" data-i18n="ft.langs">Langues</h3>
+        <nav class="footer-langs" aria-labelledby="pied-langues">
+          <a href="?lang=fr" hreflang="fr" lang="fr" data-lang-link="fr" aria-current="true">Français</a>
+          <a href="?lang=en" hreflang="en" lang="en" data-lang-link="en">English</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer-install">
+      <div>
+        <p data-i18n="ft.instlead">Gardez mxTorrent sous la main : son icône, le plein écran, et un démarrage même hors ligne.</p>
+        <button class="btn btn-primary" type="button" data-install hidden><span data-i18n="ft.instbutton">Installer sur cet appareil</span></button>
+      </div>
+      <details>
+        <summary data-i18n="ft.install">Installer l'application</summary>
+        <ul>
+          <li><strong data-i18n="ft.ios">iPhone et iPad</strong> <span data-i18n="ft.ios1">Dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».</span></li>
+          <li><strong>Android</strong> <span data-i18n="ft.android1">Dans Chrome, ouvrez le menu ⋮, puis « Installer l'application ».</span></li>
+          <li><strong data-i18n="ft.desktop">Ordinateur</strong> <span data-i18n="ft.desktop1">Dans Chrome ou Edge, cliquez sur l'icône d'installation, dans la barre d'adresse.</span></li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">mxTorrent</div>
+
+    <div class="footer-bottom">
+      <p data-i18n="ft.copy">© 2026 Maxime Nathan Lestage. Tous droits réservés.</p>
+      <a class="to-top magnetic" href="#top" aria-label="Retour en haut de la page" data-i18n-label="ft.top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+      <p class="footer-notice" data-i18n="ft.indep">mxTorrent est un projet indépendant, sans lien avec BitTorrent, WebTorrent ou qBittorrent. Les noms et marques cités appartiennent à leurs propriétaires.</p>
+      <p class="footer-sign" data-i18n="ft.sign">Conçu et développé par Maxime Nathan Lestage</p>
+    </div>
+  </footer>

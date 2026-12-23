@@ -2,27 +2,41 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hors ligne — mxTorrent</title>
+  <script>
+    // Cette page répond à n'importe quelle adresse : ses liens partent de la racine du site,
+    // qui est / (serveur perso) ou /mxTorrent/ (GitHub Pages).
+    const base = document.createElement("base");
+    base.href = location.pathname.startsWith("/mxTorrent/") ? "/mxTorrent/" : "/";
+    document.currentScript.after(base);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title data-en="Offline — mxTorrent">Hors ligne — mxTorrent</title>
   <meta name="theme-color" content="#07070d">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="mxTorrent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <style>
-    html, body { overflow-x: hidden; overscroll-behavior-x: none; }
-    @supports (overflow: clip) { html, body { overflow-x: clip; } }
-    body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: radial-gradient(60% 50% at 50% 40%, #1b1240, #07070d 70%); color: #ececfa; font: 16px/1.6 system-ui, sans-serif; text-align: center; padding: 16px; box-sizing: border-box; }
-    img { width: 110px; margin: 0 auto 20px; animation: spin 12s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    h1 { font-size: 28px; margin: 0 0 8px; }
-    p { color: #9a9ab8; max-width: 26rem; margin: 0 auto 20px; }
-    a { display: inline-block; padding: 12px 22px; border-radius: 999px; background: #8b5cf6; color: #fff; text-decoration: none; font-weight: 600; }
-  </style>
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/langue.js"></script>
 </head>
 <body>
-  <main>
-    <img src="assets/icon.svg" alt="">
-    <h1>Vous êtes hors ligne</h1>
-    <p>Cette page n'est pas encore dans le cache. Le client mxTorrent, lui, se lance sans réseau une fois visité.</p>
-    <a href="app/">Ouvrir le client</a>
+  <main class="lost">
+    <img src="assets/icon.svg" alt="" width="110" height="110">
+    <h1 data-i18n="off.title">Vous êtes hors ligne</h1>
+    <p data-i18n="off.text">Cette page n'est pas encore sur votre appareil. Le client mxTorrent, lui, se lance sans réseau une fois visité.</p>
+    <p class="lost-links">
+      <a class="btn btn-primary" href="app/" data-i18n="ft.open">Ouvrir le client</a>
+      <a class="btn btn-ghost" href="./" data-i18n="lg.home">Accueil</a>
+    </p>
   </main>
+
+__PIED__
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/commun.js"></script>
 </body>
 </html>

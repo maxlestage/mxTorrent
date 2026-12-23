@@ -27,6 +27,14 @@ fi
 rm -rf "$OUT"
 mkdir -p "$OUT"
 cp -r site/. "$OUT/"
+# Le pied de page (site/pied.html) est le même partout. __ACCUEIL__ mène aux sections de
+# l'accueil : rien sur l'accueil (simple ancre), ./ sur les autres pages.
+rm "$OUT/pied.html"
+for page in index legal offline 404; do
+  home=./
+  [ "$page" = index ] && home=
+  sed -e '/__PIED__/{' -e 'r site/pied.html' -e 'd' -e '}' "site/$page.html" | sed "s|__ACCUEIL__|$home|g" > "$OUT/$page.html"
+done
 "$WASM_BINDGEN" --target web --no-typescript --out-dir "$OUT/app/pkg" \
   "$TARGET_DIR/$TARGET/$PROFILE/mxtorrent_app.wasm"
 

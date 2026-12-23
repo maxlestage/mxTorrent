@@ -1,56 +1,6 @@
-// mxTorrent — interactions du site : langue, animations, 3D, installation.
-import { EN } from "./i18n.js";
-
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// ------------------------------------------------------------------ langue
-const FR = {};
-$$("[data-i18n]").forEach((el) => { FR[el.dataset.i18n] = el.textContent; });
-$$("[data-i18n-placeholder]").forEach((el) => { FR["ph:" + el.dataset.i18nPlaceholder] = el.placeholder; });
-
-function pickLang() {
-  const q = new URLSearchParams(location.search).get("lang");
-  if (q === "en" || q === "fr") return q;
-  try {
-    const saved = localStorage.getItem("mx-lang");
-    if (saved) return saved;
-  } catch {}
-  return (navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en";
-}
-let lang = pickLang();
-
-function applyLang() {
-  document.documentElement.lang = lang;
-  const dict = lang === "en" ? EN : FR;
-  $$("[data-i18n]").forEach((el) => {
-    const v = dict[el.dataset.i18n] ?? FR[el.dataset.i18n];
-    if (v != null) el.textContent = v;
-  });
-  $$("[data-i18n-placeholder]").forEach((el) => {
-    const k = el.dataset.i18nPlaceholder;
-    el.placeholder = (lang === "en" ? EN["ph:" + k] : null) ?? FR["ph:" + k];
-  });
-  $$("[data-lang-label]").forEach((el) => { el.textContent = lang === "en" ? "FR" : "EN"; });
-  // Les liens vers le client gardent la langue choisie.
-  $$("a[href^='app/'], form.magnet-form, form.footer-magnet").forEach((el) => {
-    if (el.tagName === "A") el.setAttribute("href", `app/?lang=${lang}`);
-    else {
-      let h = el.querySelector("input[name=lang]");
-      if (!h) { h = document.createElement("input"); h.type = "hidden"; h.name = "lang"; el.appendChild(h); }
-      h.value = lang;
-    }
-  });
-  document.title = lang === "en" ? "mxTorrent — torrents right in your browser" : "mxTorrent — le torrent directement dans le navigateur";
-  splitTitles();
-}
-
-$$(".lang-toggle").forEach((b) => b.addEventListener("click", () => {
-  lang = lang === "en" ? "fr" : "en";
-  try { localStorage.setItem("mx-lang", lang); } catch {}
-  applyLang();
-}));
+// mxTorrent — interactions de l'accueil : animations, 3D, liens magnet. La langue, l'installation
+// et le pied de page sont dans commun.js, partagé par toutes les pages.
+import { $, $$, lang, onLang, reduced, say } from "./commun.js";
 
 // ------------------------------------------------------------------ titre lettre par lettre
 function splitTitles() {
@@ -76,7 +26,7 @@ function splitTitles() {
     });
   });
 }
-applyLang();
+onLang(splitTitles);
 
 // ------------------------------------------------------------------ apparitions au défilement
 const revealObs = new IntersectionObserver((entries) => {
@@ -226,13 +176,6 @@ function looksLikeTorrent(v) {
   v = v.trim();
   return /^magnet:\?/i.test(v) || /^[0-9a-f]{40}$/i.test(v) || /^[a-z2-7]{32}$/i.test(v) || /^https?:\/\/.+/i.test(v);
 }
-const toast = $("#toast");
-function say(text) {
-  toast.textContent = text;
-  toast.classList.add("show");
-  clearTimeout(say.t);
-  say.t = setTimeout(() => toast.classList.remove("show"), 3200);
-}
 $$("form.magnet-form, form.footer-magnet").forEach((f) => f.addEventListener("submit", (e) => {
   const input = f.querySelector("input");
   if (!input.value.trim()) {
@@ -246,88 +189,6 @@ $$("form.magnet-form, form.footer-magnet").forEach((f) => f.addEventListener("su
     say(lang === "en" ? "That doesn't look like a magnet link or an info hash." : "Ce n'est pas un lien magnet ni une empreinte.");
   }
 }));
-
-// ------------------------------------------------------------------ installation (PWA)
-let deferred = null;
-const installBtn = $("#install-btn");
-addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferred = e;
-  installBtn.hidden = false;
-});
-installBtn.addEventListener("click", async () => {
-  if (!deferred) return;
-  deferred.prompt();
-  await deferred.userChoice;
-  deferred = null;
-  installBtn.hidden = true;
-});
-addEventListener("appinstalled", () => {
-  installBtn.hidden = true;
-  $("#install-done").hidden = false;
-  say(lang === "en" ? "mxTorrent is installed 🎉" : "mxTorrent est installé 🎉");
-});
-if (matchMedia("(display-mode: standalone)").matches) $("#install-done").hidden = false;
-
-// ------------------------------------------------------------------ pied de page
-$("#year").textContent = new Date().getFullYear();
-$(".to-top").addEventListener("click", () => scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
-function netStatus() {
-  const on = navigator.onLine;
-  const el = $("#net-status");
-  el.dataset.i18n = on ? "ft.online" : "ft.offline";
-  el.textContent = (lang === "en" ? EN : FR)[el.dataset.i18n] || (on ? "En ligne" : "Hors ligne");
-  $(".pulse").classList.toggle("off", !on);
-}
-FR["ft.offline"] = "Hors ligne";
-addEventListener("online", netStatus);
-addEventListener("offline", netStatus);
-netStatus();
-
-// Logo animé du pied de page (canevas 2D : pas besoin d'un contexte WebGL de plus).
-(function footerLogo() {
-  const c = $("#footer-canvas");
-  const g = c.getContext("2d");
-  const dpr = Math.min(devicePixelRatio, 2);
-  c.width = c.height = 120 * dpr;
-  g.scale(dpr, dpr);
-  let visible = false;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) requestAnimationFrame(draw); }).observe(c);
-  function draw(now) {
-    const t = reduced ? 0 : now / 1000;
-    g.clearRect(0, 0, 120, 120);
-    const orbits = [["#8b5cf6", 50, 16, -24, 3.5], ["#22d3ee", 40, 12, 42, 3], ["#ec4899", 30, 9, 100, 2.5]];
-    orbits.forEach(([col, rx, ry, deg, w], k) => {
-      g.save();
-      g.translate(60, 60);
-      g.rotate((deg * Math.PI) / 180 + t * 0.15);
-      g.strokeStyle = col;
-      g.lineWidth = w;
-      g.beginPath();
-      g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-      g.stroke();
-      const a = t * (1 + k * 0.45) + k * 2;
-      g.fillStyle = col;
-      g.shadowColor = col;
-      g.shadowBlur = 12;
-      g.beginPath();
-      g.arc(Math.cos(a) * rx, Math.sin(a) * ry, 5 - k * 0.8, 0, Math.PI * 2);
-      g.fill();
-      g.restore();
-    });
-    const grd = g.createLinearGradient(48, 48, 72, 72);
-    grd.addColorStop(0, "#8b5cf6");
-    grd.addColorStop(1, "#22d3ee");
-    g.fillStyle = grd;
-    g.shadowColor = "#8b5cf6";
-    g.shadowBlur = 20;
-    g.beginPath();
-    g.arc(60, 60, 12 + Math.sin(t * 2) * 1.2, 0, Math.PI * 2);
-    g.fill();
-    g.shadowBlur = 0;
-    if (visible && !reduced) requestAnimationFrame(draw);
-  }
-})();
 
 // ------------------------------------------------------------------ 3D
 (async () => {
@@ -349,8 +210,3 @@ netStatus();
     console.warn("3D indisponible :", e);
   }
 })();
-
-// ------------------------------------------------------------------ hors ligne
-if ("serviceWorker" in navigator) {
-  addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {}));
-}

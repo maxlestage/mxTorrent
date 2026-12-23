@@ -9,12 +9,17 @@
   <!-- Passerelle TCP/UDP par défaut (adresse d'un serveur mxtorrent-tracker), remplie à la construction. -->
   <meta name="mxtorrent-gateway" content="">
   <meta name="color-scheme" content="dark light">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="mxTorrent">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../assets/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script>
+    // La fiche d'installation dans la langue demandée par le site (?lang=en).
+    if (new URLSearchParams(location.search).get("lang") === "en") document.querySelector("link[rel=manifest]").href = "../manifest.en.webmanifest";
+  </script>
   <!-- Les fichiers de l'application portent leur version : jamais d'ancienne copie servie par erreur. -->
   <link rel="modulepreload" href="./pkg/mxtorrent_app.js?v=__BUILD__">
   <link rel="preload" href="./pkg/mxtorrent_app_bg.wasm?v=__BUILD__" as="fetch" type="application/wasm" crossorigin>
